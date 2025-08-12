@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AuthProvider xmlns="http://soap.sforce.com/2006/04/metadata">
+    <authorizeUrl>https://platform.ringcentral.com/restapi/oauth/authorize</authorizeUrl>
+    <consumerKey>{RingCentral_Client_ID}</consumerKey>
+    <consumerSecret>{RingCentral_Client_Secret}</consumerSecret>
+    <customMetadataTypeRecord>RingCentral_Config__mdt.Production</customMetadataTypeRecord>
+    <defaultScopes>ReadCallLog ReadMessages SMS CallControl EditMessages ReadAccounts ReadPresence EditPresence RingOut VoipCalling ReadCallRecording</defaultScopes>
+    <errorUrl>https://your-domain.salesforce.com/apex/RingCentralAuthError</errorUrl>
+    <executionUser>admin@yourcompany.com</executionUser>
+    <friendlyName>RingCentral Production OAuth</friendlyName>
+    <iconUrl>https://your-domain.salesforce.com/resource/RingCentralIcon</iconUrl>
+    <idTokenIssuer>https://platform.ringcentral.com</idTokenIssuer>
+    <includeOrgIdInIdentifier>false</includeOrgIdInIdentifier>
+    <linkKickoffUrl>https://platform.ringcentral.com/restapi/oauth/authorize</linkKickoffUrl>
+    <oauthKickoffUrl>https://platform.ringcentral.com/restapi/oauth/authorize</oauthKickoffUrl>
+    <plugin>RingCentralAuthPlugin</plugin>
+    <providerType>Custom</providerType>
+    <sendAccessTokenInHeader>true</sendAccessTokenInHeader>
+    <sendClientCredentialsInHeader>true</sendClientCredentialsInHeader>
+    <sendSecretInApis>true</sendSecretInApis>
+    <tokenUrl>https://platform.ringcentral.com/restapi/oauth/token</tokenUrl>
+    <userInfoUrl>https://platform.ringcentral.com/restapi/v1.0/account/~/extension/~</userInfoUrl>
+</AuthProvider>

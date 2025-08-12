@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Auto_Call_Logging__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Automatically create call log records for all incoming and outgoing calls</description>
+    <label>Auto Call Logging</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

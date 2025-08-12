@@ -1,0 +1,136 @@
+<template>
+    <lightning-card title={conversationTitle} icon-name="standard:messaging_session">
+        <div slot="actions">
+            <lightning-button-icon
+                icon-name="utility:refresh"
+                variant="border-filled"
+                alternative-text="Refresh conversation"
+                title="Refresh conversation"
+                onclick={handleRefresh}
+                disabled={isLoading}>
+            </lightning-button-icon>
+            <template if:true={unreadCount}>
+                <lightning-badge label={unreadCount} class="slds-m-left_x-small"></lightning-badge>
+            </template>
+        </div>
+        
+        <div class="slds-p-horizontal_medium">
+            <!-- Phone Number Display -->
+            <template if:true={hasPhoneNumber}>
+                <div class="slds-text-body_small slds-m-bottom_small slds-text-align_center">
+                    <lightning-formatted-phone value={phoneNumber}></lightning-formatted-phone>
+                </div>
+            </template>
+            
+            <template if:false={hasPhoneNumber}>
+                <div class="slds-text-align_center slds-m-bottom_medium">
+                    <p class="slds-text-color_weak">No phone number available for SMS</p>
+                </div>
+            </template>
+            
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <div class="slds-is-relative" style="height: 4rem;">
+                    <lightning-spinner alternative-text="Loading conversation..." size="small"></lightning-spinner>
+                </div>
+            </template>
+            
+            <!-- Conversation History -->
+            <template if:true={hasPhoneNumber}>
+                <div class="messages-container slds-box slds-theme_shade slds-m-bottom_medium" style="height: 300px; overflow-y: auto;">
+                    <template if:true={sortedMessages}>
+                        <template for:each={sortedMessages} for:item="message">
+                            <div key={message.Id} class={message.messageClass}>
+                                <div class="message-bubble">
+                                    <div class="message-text">{message.Message_Body__c}</div>
+                                    <div class="message-time slds-text-body_small slds-text-color_weak">
+                                        {message.formattedTime}
+                                        <template if:true={message.isOutbound}>
+                                            <lightning-icon icon-name="utility:check" size="xx-small" class="slds-m-left_xx-small"></lightning-icon>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+                    
+                    <template if:false={sortedMessages.length}>
+                        <div class="slds-text-align_center slds-p-around_medium">
+                            <p class="slds-text-color_weak">No messages yet. Start the conversation!</p>
+                        </div>
+                    </template>
+                </div>
+                
+                <!-- Message Input Area -->
+                <div class="message-input-container">
+                    <!-- Templates Button -->
+                    <div class="slds-m-bottom_x-small">
+                        <lightning-button
+                            variant="neutral"
+                            label="Templates"
+                            icon-name="utility:template"
+                            onclick={handleTemplateClick}
+                            size="small">
+                        </lightning-button>
+                        
+                        <!-- Character Count -->
+                        <span class={characterCountClass} style="float: right; font-size: 0.75rem;">
+                            {characterCount}/1600
+                        </span>
+                    </div>
+                    
+                    <!-- Template Dropdown -->
+                    <template if:true={showTemplates}>
+                        <div class="slds-dropdown slds-dropdown_left slds-dropdown_small slds-m-bottom_x-small">
+                            <ul class="slds-dropdown__list" role="menu">
+                                <template for:each={templates} for:item="template">
+                                    <li key={template.id} class="slds-dropdown__item" role="presentation">
+                                        <a href="#" role="menuitem" tabindex="0" 
+                                           data-template={template.body}
+                                           onclick={handleTemplateSelect}
+                                           class="slds-truncate">
+                                            <span class="slds-truncate">{template.name}</span>
+                                        </a>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+                    </template>
+                    
+                    <!-- Message Input -->
+                    <div class="slds-form-element">
+                        <div class="slds-form-element__control">
+                            <lightning-textarea
+                                value={messageText}
+                                onchange={handleMessageChange}
+                                onkeypress={handleKeyPress}
+                                placeholder="Type your message... (Press Enter to send, Shift+Enter for new line)"
+                                max-length="1600"
+                                rows="3">
+                            </lightning-textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Send Button -->
+                    <div class="slds-m-top_x-small slds-text-align_right">
+                        <lightning-button
+                            variant="brand"
+                            label="Send SMS"
+                            icon-name="utility:send"
+                            onclick={handleSendMessage}
+                            disabled={isDisabled}
+                            class="slds-m-left_x-small">
+                        </lightning-button>
+                    </div>
+                    
+                    <!-- Sending Indicator -->
+                    <template if:true={isSending}>
+                        <div class="slds-is-relative slds-m-top_x-small" style="height: 1.5rem;">
+                            <lightning-spinner alternative-text="Sending message..." size="x-small"></lightning-spinner>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,112 @@
+<template>
+    <lightning-card title="RingCentral Call Control" icon-name="standard:phone">
+        <div class="slds-p-horizontal_medium">
+            <!-- Call Status -->
+            <div class={callStatusClass}>
+                Status: {callStatus}
+            </div>
+            
+            <!-- Phone Number Display -->
+            <template if:true={hasPhoneNumber}>
+                <div class="slds-text-body_small slds-m-bottom_small">
+                    <lightning-formatted-phone value={phoneNumber}></lightning-formatted-phone>
+                </div>
+            </template>
+            
+            <!-- Call Duration (only show when active) -->
+            <template if:true={isCallActive}>
+                <div class="slds-text-heading_small slds-m-bottom_small">
+                    Duration: {formattedDuration}
+                </div>
+            </template>
+            
+            <!-- Call Control Buttons -->
+            <div class="slds-button-group slds-m-bottom_medium" role="group">
+                <!-- Main Call Button -->
+                <lightning-button
+                    variant={callButtonVariant}
+                    label={callButtonLabel}
+                    icon-name={callButtonIcon}
+                    onclick={handleClickToDial}
+                    disabled={isLoading}
+                    class="slds-m-right_x-small">
+                </lightning-button>
+                
+                <!-- Call Control Buttons (only show when call is active) -->
+                <template if:true={isCallActive}>
+                    <!-- Hold/Unhold Button -->
+                    <lightning-button
+                        variant="neutral"
+                        label={holdButtonLabel}
+                        icon-name={holdButtonIcon}
+                        onclick={handleHoldCall}
+                        disabled={isLoading}
+                        class="slds-m-right_x-small">
+                    </lightning-button>
+                    
+                    <!-- Transfer Button -->
+                    <lightning-button
+                        variant="neutral"
+                        label="Transfer"
+                        icon-name="utility:forward"
+                        onclick={handleTransferCall}
+                        disabled={isLoading}>
+                    </lightning-button>
+                </template>
+            </div>
+            
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <div class="slds-is-relative slds-m-bottom_medium" style="height: 2rem;">
+                    <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+    
+    <!-- Transfer Modal -->
+    <template if:true={showTransferModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" 
+                            title="Close" onclick={closeTransferModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse" size="small"></lightning-icon>
+                    </button>
+                    <h2 class="slds-modal__title slds-hyphenate">Transfer Call</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="transfer-number">
+                            Transfer to Number
+                        </label>
+                        <div class="slds-form-element__control">
+                            <lightning-input
+                                id="transfer-number"
+                                type="tel"
+                                value={transferNumber}
+                                onchange={handleTransferNumberChange}
+                                placeholder="Enter phone number">
+                            </lightning-input>
+                        </div>
+                    </div>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button
+                        variant="neutral"
+                        label="Cancel"
+                        onclick={closeTransferModal}>
+                    </lightning-button>
+                    <lightning-button
+                        variant="brand"
+                        label="Transfer"
+                        onclick={confirmTransfer}
+                        disabled={isLoading}
+                        class="slds-m-left_x-small">
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

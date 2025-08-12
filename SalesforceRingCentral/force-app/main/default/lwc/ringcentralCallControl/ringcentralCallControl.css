@@ -1,0 +1,17 @@
+.call-status {
+    text-align: center;
+    font-weight: bold;
+}
+
+.slds-button-group {
+    display: flex;
+    justify-content: center;
+}
+
+.slds-modal__content {
+    min-height: 150px;
+}
+
+lightning-card {
+    max-width: 400px;
+}
